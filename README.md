@@ -7,19 +7,20 @@ Firefox's built-in viewer, or anywhere else) and jumping back to it later.
 
 An earlier version of this extension tried to auto-detect and auto-restore
 the current page via a content script hooked into pdf.js's
-`PDFViewerApplication`. That doesn't work: Firefox does not allow content
+`PDFViewerApplication`. This does not work: Firefox does not allow content
 scripts to run in its built-in PDF viewer under any permission or match
-pattern — it's treated as a privileged internal browser page
+pattern. It's treated as a privileged internal browser page
 ([Bugzilla #1454760](https://bugzilla.mozilla.org/show_bug.cgi?id=1454760)).
 The viewer also doesn't reflect the current page in the URL bar as you
-scroll, so there's no way to observe your position from outside the viewer
+scroll, so there is no way to observe your position from outside the viewer
 either.
 
 The workaround that actually gets full read/write access is to bundle a
 copy of pdf.js as the extension's own page and redirect PDFs to open there
-instead of Firefox's internal viewer — a much bigger undertaking (vendoring
-pdf.js, request interception, fetching remote PDFs from the extension). This
-version instead takes the lightweight path: you tell it what page you're on.
+instead of Firefox's internal viewer. This is a much bigger undertaking 
+(vendoring pdf.js, request interception, fetching remote PDFs from the 
+extension). This version instead takes the lightweight path: you tell it what 
+page you're on.
 
 ## How it works
 
@@ -52,7 +53,7 @@ temporary add-on. To install it permanently you'd need to sign it via
 - You have to type in the page number yourself; nothing is captured
   automatically.
 - For local `file:///` PDFs, Firefox hard-blocks extensions from navigating
-  a tab to a `file://` URL via `tabs.update`/`tabs.create` — no permission
+  a tab to a `file://` URL via `tabs.update`/`tabs.create`. No permission
   unlocks this ([Bugzilla #1401121](https://bugzilla.mozilla.org/show_bug.cgi?id=1401121),
   still open). So for local files, "Jump to saved page" copies the target
   URL to your clipboard instead of navigating directly; paste it into the
