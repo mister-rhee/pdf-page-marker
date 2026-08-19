@@ -38,16 +38,6 @@ Click the toolbar icon while viewing a PDF:
 No content scripts, no host permissions beyond `activeTab` (only used when
 you click the toolbar icon).
 
-## Load it in Firefox
-
-1. Open `about:debugging#/runtime/this-firefox`
-2. Click **Load Temporary Add-on…**
-3. Select `manifest.json` in this folder
-
-This loads it until Firefox restarts, since it's an unsigned, unpacked
-temporary add-on. To install it permanently you'd need to sign it via
-[addons.mozilla.org](https://addons.mozilla.org).
-
 ## Known limitations
 
 - You have to type in the page number yourself; nothing is captured
