@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        width: 280px;
+        padding: 12px;
+        font-size: 13px;
+      }
+      h1 {
+        font-size: 14px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 8px;
+        color: #333;
+        word-break: break-all;
+      }
+      .row {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+      input[type="number"] {
+        flex: 1;
+        min-width: 0;
+        padding: 4px;
+        font-size: 13px;
+      }
+      button {
+        padding: 6px 8px;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      #saveBtn {
+        white-space: nowrap;
+      }
+      .full-width {
+        width: 100%;
+        margin-top: 6px;
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.5;
+      }
+      #status {
+        font-weight: 600;
+      }
+      #hint {
+        color: #a00;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>PDF Page Marker</h1>
+    <p id="urlLabel"></p>
+    <p id="hint"></p>
+    <div class="row">
+      <input type="number" id="pageInput" min="1" placeholder="Page #" />
+      <button id="saveBtn">Save this page</button>
+    </div>
+    <p id="status">No saved page yet.</p>
+    <button id="jumpBtn" class="full-width" disabled>Jump to saved page</button>
+    <button id="forgetBtn" class="full-width" disabled>Forget saved page</button>
+    <button id="clearAllBtn" class="full-width">Clear all saved pages</button>
+    <script src="popup.js"></script>
+  </body>
+</html>
