@@ -1,8 +1,12 @@
 {
     "manifest_version": 3,
     "name": "PDF Page Marker",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "description": "Manually bookmark a page number for any PDF and jump back to it later.",
+    "icons": {
+        "48": "icon.svg",
+        "96": "icon.svg"
+    },
     "browser_specific_settings": {
         "gecko": {
             "id": "pdf-page-marker@misterrhee",
