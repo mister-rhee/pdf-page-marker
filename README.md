@@ -51,3 +51,6 @@ you click the toolbar icon).
   with one click.
 - Jumping won't work for PDFs your browser fetched via a POST request or
   similar non-reloadable request.
+
+## Now available on the Firefox extensions page!
+[Link to store page](https://addons.mozilla.org/en-US/firefox/addon/pdf-page-marker/)
